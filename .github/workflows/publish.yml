@@ -12,6 +12,8 @@ jobs:
     permissions:
       contents: read
       id-token: write
+    outputs:
+      version: ${{ steps.version.outputs.value }}
 
     steps:
       - name: Checkout
@@ -46,5 +48,18 @@ jobs:
       - name: Rehearse publish
         run: npm run publish:dry-run
 
+      - name: Read package version
+        id: version
+        shell: bash
+        run: echo "value=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
       - name: Publish to npm with Trusted Publishing
         run: npm publish
+
+  smoke:
+    needs: publish
+    uses: ./.github/workflows/smoke-published.yml
+    with:
+      package: '@yadimon/prio-llm-router'
+      script: smoke:published
+      version: ${{ needs.publish.outputs.version }}
