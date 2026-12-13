@@ -5,20 +5,28 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
+    cooldown:
+      default-days: 7
     groups:
-      compatible-updates:
-        patterns:
-          - '*'
-        update-types:
-          - minor
-          - patch
-      ai-sdk-migration:
-        patterns:
-          - ai
-          - '@ai-sdk/*'
-          - '@openrouter/ai-sdk-provider'
-        update-types:
-          - major
+      dev-minor-patch:
+        dependency-type: development
+        update-types: [minor, patch]
+        exclude-patterns: [publint]
+      prod-minor-patch:
+        dependency-type: production
+        update-types: [minor, patch]
+        exclude-patterns: [publint]
+    ignore:
+      # Coordinated AI SDK 7 migration, tracked in issue #79.
+      - dependency-name: ai
+        update-types: [version-update:semver-major]
+      - dependency-name: '@ai-sdk/*'
+        update-types: [version-update:semver-major]
+      - dependency-name: '@openrouter/ai-sdk-provider'
+        update-types: [version-update:semver-major]
+      # typescript-eslint does not support TypeScript 7 yet.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
   - package-ecosystem: github-actions
     directory: /
     schedule:
