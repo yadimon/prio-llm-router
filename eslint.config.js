@@ -3,7 +3,7 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['coverage', 'dist', 'eslint.config.js', 'scripts/**/*.mjs'],
+    ignores: ['coverage', 'dist', 'eslint.config.js', 'scripts/**/*.mjs', '.github/scripts/automerge-policy.mjs'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
